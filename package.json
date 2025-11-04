@@ -1,0 +1,29 @@
+{
+  "name": "skillex-backend",
+  "version": "1.0.0",
+  "description": "Backend API for SkillEx - Anonymous Skill Exchange Platform",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "mongoose",
+    "api",
+    "skill-exchange"
+  ],
+  "author": "Khushi Gupta",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.19.0",
+    "mongoose": "^8.5.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

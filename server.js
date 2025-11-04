@@ -9,9 +9,12 @@ app.use(express.json());
 app.use(cors());
 
 // --- MongoDB connection ---
-mongoose.connect("mongodb://127.0.0.1:27017/skillex")
+const mongoURI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/skillex";
+
+mongoose
+  .connect(mongoURI)
   .then(() => console.log("✅ Connected to MongoDB"))
-  .catch(err => console.error("❌ MongoDB connection error:", err));
+  .catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // --- User Schema ---
 const userSchema = new mongoose.Schema({
@@ -20,6 +23,7 @@ const userSchema = new mongoose.Schema({
   canTeach: [String],
   wantToLearn: [String],
 });
+
 const User = mongoose.model("User", userSchema);
 
 // --- Matching Route ---
@@ -32,7 +36,7 @@ app.post("/api/match", async (req, res) => {
     if (!user) {
       console.log("❌ User not found in DB");
       const allUsers = await User.find({});
-      console.log("📋 Existing user IDs:", allUsers.map(u => u._id.toString()));
+      console.log("📋 Existing user IDs:", allUsers.map((u) => u._id.toString()));
       return res.status(404).json({ message: "User not found" });
     }
 
@@ -51,7 +55,7 @@ app.post("/api/match", async (req, res) => {
   }
 });
 
-// --- Seed Users ---
+// --- Seed Users Route ---
 app.get("/api/seed", async (req, res) => {
   try {
     const sampleUsers = [
@@ -71,11 +75,16 @@ app.get("/api/seed", async (req, res) => {
   }
 });
 
+// --- Default Route ---
+app.get("/", (req, res) => {
+  res.send("🚀 XCHANGO Backend API is running!");
+});
+
 // ✅ Create HTTP + Socket.io Server
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000", // frontend
+    origin: "*", // allow all origins (Netlify frontend will connect fine)
     methods: ["GET", "POST"],
   },
 });
@@ -99,4 +108,6 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(5000, () => console.log("✅ Server running on port 5000"));
+// ✅ Dynamic PORT for Render or Local
+const PORT = process.env.PORT || 5000;
+server.listen(PORT, () => console.log(`✅ Server running on port ${PORT}`));
