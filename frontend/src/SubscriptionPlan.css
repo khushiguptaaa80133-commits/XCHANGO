@@ -1,0 +1,62 @@
+.subscription-container {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f6f9fc, #e9efff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.subscription-container h2 {
+  margin-bottom: 2rem;
+  color: #222;
+  font-size: 2rem;
+}
+
+.plans {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.plan-card {
+  background: white;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  width: 180px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.plan-card h3 {
+  color: #007bff;
+  margin-bottom: 5px;
+}
+
+.plan-card p {
+  color: #555;
+}
+
+.skip-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.skip-btn:hover {
+  background: #0056b3;
+}

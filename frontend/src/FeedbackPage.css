@@ -1,0 +1,47 @@
+.feedback-container {
+  text-align: center;
+  padding: 3rem;
+  background: linear-gradient(to right, #f8f9fa, #e3f2fd);
+  min-height: 100vh;
+}
+
+.rating {
+  font-size: 2rem;
+  margin: 1rem 0;
+}
+
+.star {
+  cursor: pointer;
+  color: #ccc;
+  transition: 0.3s;
+}
+
+.star.selected {
+  color: gold;
+}
+
+textarea {
+  width: 60%;
+  height: 100px;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  resize: none;
+}
+
+.submit-btn {
+  margin-top: 1rem;
+  padding: 0.7rem 2rem;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #0056b3;
+}
